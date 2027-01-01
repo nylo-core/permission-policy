@@ -1,5 +1,7 @@
 import 'dart:convert';
+
 import 'package:nylo_support/local_storage/ny_local_storage.dart';
+
 import '../models/permission.dart';
 import '../models/role.dart';
 import 'permission_storage.dart';
@@ -22,8 +24,10 @@ class DefaultPermissionStorage implements PermissionStorage {
 
     // Store each permission as a collection item
     for (final permission in permissions) {
-      await NyStorage.addToCollection(_permissionsKey,
-          item: jsonEncode(permission.toMap()));
+      await NyStorage.addToCollection(
+        _permissionsKey,
+        item: jsonEncode(permission.toMap()),
+      );
     }
   }
 
@@ -51,8 +55,10 @@ class DefaultPermissionStorage implements PermissionStorage {
 
     // Store each role as a collection item
     for (final role in roles) {
-      await NyStorage.addToCollection(_rolesKey,
-          item: jsonEncode(role.toMap()));
+      await NyStorage.addToCollection(
+        _rolesKey,
+        item: jsonEncode(role.toMap()),
+      );
     }
   }
 

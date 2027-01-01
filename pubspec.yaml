@@ -1,6 +1,6 @@
 name: permission_policy
 description: A flexible and powerful permission management system for Flutter applications with role-based access control, hierarchical permissions, and customizable UI components.
-version: 3.2.2
+version: 3.3.0
 homepage: https://nylo.dev
 repository: https://github.com/nylo-core/permission-policy
 issue_tracker: https://github.com/nylo-core/permission-policy/issues
@@ -12,10 +12,11 @@ topics:
   - permissions-policy
 
 environment:
-  sdk: '>=3.1.4 <4.0.0'
-  flutter: ">=1.17.0"
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
 
 dependencies:
+  material_ui: ^1.11.0
   nylo_support: ^7.27.4
   flutter:
     sdk: flutter

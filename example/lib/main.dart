@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:permission_policy/permission_policy.dart';
 
 void main() async {
@@ -105,7 +105,7 @@ Future<void> initializePermissions() async {
           'view_content',
           'view_exclusive_content',
           'edit_content',
-          'delete_content'
+          'delete_content',
         ],
         priority: 5,
         inheritsFrom: ['subscriber', 'content_creator'],
@@ -274,7 +274,8 @@ class _MyHomePageState extends State<MyHomePage> {
                     leading: Icon(Icons.edit, color: Colors.orange),
                     title: Text('Edit Content'),
                     subtitle: Text(
-                        'You can edit content (includes create permission)'),
+                      'You can edit content (includes create permission)',
+                    ),
                   ),
                 ),
               ),
@@ -286,8 +287,10 @@ class _MyHomePageState extends State<MyHomePage> {
                 child: Card(
                   color: Colors.red.shade50,
                   child: const ListTile(
-                    leading:
-                        Icon(Icons.admin_panel_settings, color: Colors.red),
+                    leading: Icon(
+                      Icons.admin_panel_settings,
+                      color: Colors.red,
+                    ),
                     title: Text('User Management'),
                     subtitle: Text('You can manage user accounts'),
                   ),
@@ -310,11 +313,12 @@ class _MyHomePageState extends State<MyHomePage> {
                             );
                           }
                         : null,
-                    icon: Icon(hasPermission
-                        ? Icons.admin_panel_settings
-                        : Icons.lock),
+                    icon: Icon(
+                      hasPermission ? Icons.admin_panel_settings : Icons.lock,
+                    ),
                     label: Text(
-                        hasPermission ? 'System Admin Panel' : 'Access Denied'),
+                      hasPermission ? 'System Admin Panel' : 'Access Denied',
+                    ),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: hasPermission ? Colors.red : Colors.grey,
                       foregroundColor: Colors.white,

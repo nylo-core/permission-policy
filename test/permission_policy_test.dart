@@ -252,10 +252,7 @@ void main() {
 
     test('copyWith creates modified copy', () {
       final original = Role(id: 'viewer', name: 'Viewer');
-      final copy = original.copyWith(
-        permissions: ['read'],
-        isSystem: true,
-      );
+      final copy = original.copyWith(permissions: ['read'], isSystem: true);
       expect(copy.id, 'viewer');
       expect(copy.permissions, ['read']);
       expect(copy.isSystem, true);
@@ -476,11 +473,13 @@ void main() {
         expect(await service.hasRole('admin'), false);
       });
 
-      test('hasAnyRole returns true when device has one of the roles',
-          () async {
-        await service.giveRole('editor');
-        expect(await service.hasAnyRole(['admin', 'editor']), true);
-      });
+      test(
+        'hasAnyRole returns true when device has one of the roles',
+        () async {
+          await service.giveRole('editor');
+          expect(await service.hasAnyRole(['admin', 'editor']), true);
+        },
+      );
 
       test('hasAnyRole returns false when device has none', () async {
         await service.giveRole('viewer');
@@ -509,11 +508,7 @@ void main() {
           ],
           roles: [
             Role(id: 'viewer', name: 'Viewer', permissions: ['read']),
-            Role(
-              id: 'editor',
-              name: 'Editor',
-              permissions: ['read', 'write'],
-            ),
+            Role(id: 'editor', name: 'Editor', permissions: ['read', 'write']),
             Role(
               id: 'admin',
               name: 'Admin',
@@ -546,8 +541,11 @@ void main() {
 
       test('hasAnyPermission returns granted when one matches', () async {
         await service.giveRole('viewer');
-        final result =
-            await service.hasAnyPermission(['write', 'delete', 'read']);
+        final result = await service.hasAnyPermission([
+          'write',
+          'delete',
+          'read',
+        ]);
         expect(result.granted, true);
       });
 
@@ -625,11 +623,23 @@ void main() {
           roles: [
             Role(id: 'r1', name: 'R1', permissions: ['a']),
             Role(
-                id: 'r2', name: 'R2', permissions: ['b'], inheritsFrom: ['r1']),
+              id: 'r2',
+              name: 'R2',
+              permissions: ['b'],
+              inheritsFrom: ['r1'],
+            ),
             Role(
-                id: 'r3', name: 'R3', permissions: ['c'], inheritsFrom: ['r2']),
+              id: 'r3',
+              name: 'R3',
+              permissions: ['c'],
+              inheritsFrom: ['r2'],
+            ),
             Role(
-                id: 'r4', name: 'R4', permissions: ['d'], inheritsFrom: ['r3']),
+              id: 'r4',
+              name: 'R4',
+              permissions: ['d'],
+              inheritsFrom: ['r3'],
+            ),
           ],
         );
 
@@ -670,9 +680,17 @@ void main() {
           ],
           roles: [
             Role(
-                id: 'r1', name: 'R1', permissions: ['a'], inheritsFrom: ['r2']),
+              id: 'r1',
+              name: 'R1',
+              permissions: ['a'],
+              inheritsFrom: ['r2'],
+            ),
             Role(
-                id: 'r2', name: 'R2', permissions: ['b'], inheritsFrom: ['r1']),
+              id: 'r2',
+              name: 'R2',
+              permissions: ['b'],
+              inheritsFrom: ['r1'],
+            ),
           ],
         );
 
@@ -689,11 +707,7 @@ void main() {
         await service.configure(
           permissions: [
             Permission(id: 'read', name: 'Read'),
-            Permission(
-              id: 'write',
-              name: 'Write',
-              inheritsFrom: ['read'],
-            ),
+            Permission(id: 'write', name: 'Write', inheritsFrom: ['read']),
           ],
           roles: [
             Role(id: 'editor', name: 'Editor', permissions: ['write']),
@@ -723,22 +737,24 @@ void main() {
         expect(perms, containsAll(['view', 'read', 'write', 'admin']));
       });
 
-      test('circular permission inheritance does not cause infinite loop',
-          () async {
-        await service.configure(
-          permissions: [
-            Permission(id: 'a', name: 'A', inheritsFrom: ['b']),
-            Permission(id: 'b', name: 'B', inheritsFrom: ['a']),
-          ],
-          roles: [
-            Role(id: 'r1', name: 'R1', permissions: ['a']),
-          ],
-        );
+      test(
+        'circular permission inheritance does not cause infinite loop',
+        () async {
+          await service.configure(
+            permissions: [
+              Permission(id: 'a', name: 'A', inheritsFrom: ['b']),
+              Permission(id: 'b', name: 'B', inheritsFrom: ['a']),
+            ],
+            roles: [
+              Role(id: 'r1', name: 'R1', permissions: ['a']),
+            ],
+          );
 
-        await service.giveRole('r1');
-        final perms = await service.getDevicePermissions();
-        expect(perms, containsAll(['a', 'b']));
-      });
+          await service.giveRole('r1');
+          final perms = await service.getDevicePermissions();
+          expect(perms, containsAll(['a', 'b']));
+        },
+      );
 
       test('permission inherits from multiple parents', () async {
         await service.configure(
@@ -815,14 +831,16 @@ void main() {
         );
       });
 
-      test('returns declared permissions only when includeInherited is false',
-          () async {
-        final perms = await service.getPermissionsForRole(
-          'editor',
-          includeInherited: false,
-        );
-        expect(perms, equals({'write'}));
-      });
+      test(
+        'returns declared permissions only when includeInherited is false',
+        () async {
+          final perms = await service.getPermissionsForRole(
+            'editor',
+            includeInherited: false,
+          );
+          expect(perms, equals({'write'}));
+        },
+      );
 
       test('resolves role inheritance by default', () async {
         final perms = await service.getPermissionsForRole('admin');
@@ -874,7 +892,7 @@ void main() {
         await service.configure(
           permissions: [Permission(id: 'read', name: 'Read')],
           roles: [
-            Role(id: 'viewer', name: 'Viewer', permissions: ['read'])
+            Role(id: 'viewer', name: 'Viewer', permissions: ['read']),
           ],
         );
         await service.giveRole('viewer');
@@ -911,7 +929,7 @@ void main() {
         await service.configure(
           permissions: [Permission(id: 'read', name: 'Read')],
           roles: [
-            Role(id: 'viewer', name: 'Viewer', permissions: ['read'])
+            Role(id: 'viewer', name: 'Viewer', permissions: ['read']),
           ],
         );
         await service.giveRole('viewer');
@@ -1215,7 +1233,7 @@ void main() {
       await policy.configure(
         permissions: [Permission(id: 'read', name: 'Read')],
         roles: [
-          Role(id: 'viewer', name: 'Viewer', permissions: ['read'])
+          Role(id: 'viewer', name: 'Viewer', permissions: ['read']),
         ],
       );
       expect(await policy.hasPermission('read'), false);
@@ -1226,7 +1244,7 @@ void main() {
       await policy.configure(
         permissions: [Permission(id: 'read', name: 'Read')],
         roles: [
-          Role(id: 'viewer', name: 'Viewer', permissions: ['read'])
+          Role(id: 'viewer', name: 'Viewer', permissions: ['read']),
         ],
       );
       await policy.giveRole('nonexistent');
@@ -1238,9 +1256,7 @@ void main() {
       final svc = PermissionService(storage);
       await svc.initialize();
       await svc.configure(
-        permissions: [
-          Permission(id: 'read', name: 'Read'),
-        ],
+        permissions: [Permission(id: 'read', name: 'Read')],
         roles: [
           Role(
             id: 'viewer',
@@ -1301,7 +1317,7 @@ void main() {
       await policy.configure(
         permissions: [Permission(id: 'old', name: 'Old')],
         roles: [
-          Role(id: 'old_role', name: 'Old Role', permissions: ['old'])
+          Role(id: 'old_role', name: 'Old Role', permissions: ['old']),
         ],
       );
       await policy.giveRole('old_role');
@@ -1311,7 +1327,7 @@ void main() {
       await policy.configure(
         permissions: [Permission(id: 'new', name: 'New')],
         roles: [
-          Role(id: 'old_role', name: 'Old Role', permissions: ['new'])
+          Role(id: 'old_role', name: 'Old Role', permissions: ['new']),
         ],
       );
       expect(await policy.hasPermission('old'), false);

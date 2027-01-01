@@ -1,3 +1,12 @@
+## [3.3.0] - 2027-01-01
+
+### Changed
+
+* Migrated from the deprecated `package:flutter/material.dart` import to the decoupled `material_ui` (`^1.11.0`) package across the library and example.
+* Raised the minimum SDK constraints to Dart `^3.13.0` and Flutter `>=3.47.0`, the first release where the decoupled Material library is available.
+* `RoleSelector` now provides its own `Material` (and default Material strings when the app has none), so it also works in apps that still import `package:flutter/material.dart`. In those apps it uses the default `material_ui` theme instead of the app theme; migrate the app to `material_ui`, or set the colors through `RoleSelectorStyle`, to control its look.
+* Reformatted sources with the formatter style for the new language version.
+
 ## [3.2.2] - 2027-01-01
 
 ### Changed

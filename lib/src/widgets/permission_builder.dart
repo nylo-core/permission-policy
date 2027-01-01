@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../models/permission_result.dart';
 import '../permission_policy.dart';
 import '../types/permission_check.dart';
@@ -32,7 +33,8 @@ class PermissionBuilder extends StatefulWidget {
     BuildContext context,
     bool hasPermission,
     PermissionResult? result,
-  ) builder;
+  )
+  builder;
 
   /// Loading widget while checking permissions
   final Widget? loading;
@@ -44,8 +46,10 @@ class PermissionBuilder extends StatefulWidget {
     this.checkType = PermissionCheck.all,
     required this.builder,
     this.loading,
-  }) : assert(permissions != null || roles != null,
-            'Either permissions or roles must be provided');
+  }) : assert(
+         permissions != null || roles != null,
+         'Either permissions or roles must be provided',
+       );
 
   @override
   State<PermissionBuilder> createState() => _PermissionBuilderState();
@@ -81,11 +85,7 @@ class _PermissionBuilderState extends State<PermissionBuilder> {
         }
 
         final result = snapshot.data;
-        return widget.builder(
-          context,
-          result?.granted ?? false,
-          result,
-        );
+        return widget.builder(context, result?.granted ?? false, result);
       },
     );
   }

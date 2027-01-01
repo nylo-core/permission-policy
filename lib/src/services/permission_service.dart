@@ -126,15 +126,11 @@ class PermissionService {
       );
     }
 
-    return PermissionResult.denied(
-      reason: 'Permission not found',
-    );
+    return PermissionResult.denied(reason: 'Permission not found');
   }
 
   /// Check if the device has any of the specified permissions
-  Future<PermissionResult> hasAnyPermission(
-    List<String> permissionIds,
-  ) async {
+  Future<PermissionResult> hasAnyPermission(List<String> permissionIds) async {
     for (final permissionId in permissionIds) {
       final result = await hasPermission(permissionId);
       if (result.granted) {
@@ -148,9 +144,7 @@ class PermissionService {
   }
 
   /// Check if the device has all of the specified permissions
-  Future<PermissionResult> hasAllPermissions(
-    List<String> permissionIds,
-  ) async {
+  Future<PermissionResult> hasAllPermissions(List<String> permissionIds) async {
     final contributingRoles = <String>[];
     final contributingPermissions = <String>[];
 
@@ -208,7 +202,11 @@ class PermissionService {
     final visited = <String>{};
 
     await _resolveRolePermissionsRecursive(
-        role, allRoles, permissions, visited);
+      role,
+      allRoles,
+      permissions,
+      visited,
+    );
 
     return permissions;
   }
@@ -236,11 +234,16 @@ class PermissionService {
 
     // Add inherited permissions
     for (final parentRoleId in role.inheritsFrom) {
-      final parentRole =
-          allRoles.where((r) => r.id == parentRoleId).firstOrNull;
+      final parentRole = allRoles
+          .where((r) => r.id == parentRoleId)
+          .firstOrNull;
       if (parentRole != null) {
         await _resolveRolePermissionsRecursive(
-            parentRole, allRoles, permissions, visited);
+          parentRole,
+          allRoles,
+          permissions,
+          visited,
+        );
       }
     }
 
@@ -249,11 +252,16 @@ class PermissionService {
     final newPermissions = <String>{};
 
     for (final permissionId in permissions.toList()) {
-      final permission =
-          allPermissions.where((p) => p.id == permissionId).firstOrNull;
+      final permission = allPermissions
+          .where((p) => p.id == permissionId)
+          .firstOrNull;
       if (permission != null) {
         await _resolvePermissionInheritance(
-            permission, allPermissions, newPermissions, <String>{});
+          permission,
+          allPermissions,
+          newPermissions,
+          <String>{},
+        );
       }
     }
 
@@ -273,8 +281,9 @@ class PermissionService {
     resolvedPermissions.add(permission.id);
 
     for (final parentPermissionId in permission.inheritsFrom) {
-      final parentPermission =
-          allPermissions.where((p) => p.id == parentPermissionId).firstOrNull;
+      final parentPermission = allPermissions
+          .where((p) => p.id == parentPermissionId)
+          .firstOrNull;
       if (parentPermission != null) {
         await _resolvePermissionInheritance(
           parentPermission,

@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../models/role.dart';
 import '../permission_policy.dart';
 
@@ -29,7 +30,7 @@ class RoleSelector extends StatefulWidget {
 
   /// Custom builder for role items
   final Widget Function(Role role, bool isSelected, VoidCallback onTap)?
-      itemBuilder;
+  itemBuilder;
 
   /// Filter function to show only certain roles
   final bool Function(Role role)? roleFilter;
@@ -96,8 +97,31 @@ class _RoleSelectorState extends State<RoleSelector> {
               const Center(child: Text('No roles available'));
         }
 
-        return _buildRoleSelector(roles);
+        return _withMaterialSupport(context, _buildRoleSelector(roles));
       },
+    );
+  }
+
+  /// Supplies what the `material_ui` tiles and chips look up from the app.
+  ///
+  /// Apps that still use `package:flutter/material.dart` provide different
+  /// types, which `material_ui` widgets cannot find.
+  Widget _withMaterialSupport(BuildContext context, Widget child) {
+    final Widget result = Material(
+      type: MaterialType.transparency,
+      child: child,
+    );
+
+    final MaterialLocalizations? localizations =
+        Localizations.of<MaterialLocalizations>(context, MaterialLocalizations);
+    if (localizations != null) {
+      return result;
+    }
+
+    return Localizations.override(
+      context: context,
+      delegates: const [_FallbackMaterialLocalizationsDelegate()],
+      child: result,
     );
   }
 
@@ -133,11 +157,7 @@ class _RoleSelectorState extends State<RoleSelector> {
         final isSelected = selectedRoleIds.contains(role.id);
 
         if (widget.itemBuilder != null) {
-          return widget.itemBuilder!(
-            role,
-            isSelected,
-            () => _toggleRole(role),
-          );
+          return widget.itemBuilder!(role, isSelected, () => _toggleRole(role));
         }
 
         return _buildDefaultListItem(role, isSelected);
@@ -153,11 +173,7 @@ class _RoleSelectorState extends State<RoleSelector> {
         final isSelected = selectedRoleIds.contains(role.id);
 
         if (widget.itemBuilder != null) {
-          return widget.itemBuilder!(
-            role,
-            isSelected,
-            () => _toggleRole(role),
-          );
+          return widget.itemBuilder!(role, isSelected, () => _toggleRole(role));
         }
 
         return _buildDefaultChip(role, isSelected);
@@ -181,11 +197,7 @@ class _RoleSelectorState extends State<RoleSelector> {
         final isSelected = selectedRoleIds.contains(role.id);
 
         if (widget.itemBuilder != null) {
-          return widget.itemBuilder!(
-            role,
-            isSelected,
-            () => _toggleRole(role),
-          );
+          return widget.itemBuilder!(role, isSelected, () => _toggleRole(role));
         }
 
         return _buildDefaultCard(role, isSelected);
@@ -195,21 +207,12 @@ class _RoleSelectorState extends State<RoleSelector> {
 
   Widget _buildDefaultListItem(Role role, bool isSelected) {
     return ListTile(
-      title: Text(
-        role.name,
-        style: widget.style.titleStyle,
-      ),
+      title: Text(role.name, style: widget.style.titleStyle),
       subtitle: widget.showDescriptions && role.description != null
-          ? Text(
-              role.description!,
-              style: widget.style.subtitleStyle,
-            )
+          ? Text(role.description!, style: widget.style.subtitleStyle)
           : null,
       leading: widget.multiSelect
-          ? Checkbox(
-              value: isSelected,
-              onChanged: (_) => _toggleRole(role),
-            )
+          ? Checkbox(value: isSelected, onChanged: (_) => _toggleRole(role))
           : Icon(
               isSelected
                   ? Icons.radio_button_checked
@@ -300,8 +303,9 @@ class _RoleSelectorState extends State<RoleSelector> {
     final allRoles = <Role>[];
     PermissionPolicy.instance.getAssignableRoles().then((roles) {
       allRoles.addAll(roles);
-      final selectedRoles =
-          allRoles.where((r) => selectedRoleIds.contains(r.id)).toList();
+      final selectedRoles = allRoles
+          .where((r) => selectedRoleIds.contains(r.id))
+          .toList();
       widget.onSelectionComplete?.call(selectedRoles);
     });
   }
@@ -370,8 +374,22 @@ class RoleSelectorStyle {
   }) : type = RoleSelectorType.cards;
 }
 
-enum RoleSelectorType {
-  list,
-  chips,
-  cards,
+enum RoleSelectorType { list, chips, cards }
+
+/// Default Material strings for any locale.
+///
+/// `DefaultMaterialLocalizations.delegate` only supports English locales.
+class _FallbackMaterialLocalizationsDelegate
+    extends LocalizationsDelegate<MaterialLocalizations> {
+  const _FallbackMaterialLocalizationsDelegate();
+
+  @override
+  bool isSupported(Locale locale) => true;
+
+  @override
+  Future<MaterialLocalizations> load(Locale locale) =>
+      DefaultMaterialLocalizations.load(locale);
+
+  @override
+  bool shouldReload(_FallbackMaterialLocalizationsDelegate old) => false;
 }

@@ -61,9 +61,7 @@ class Permission {
 
   /// Creates a Permission from JSON
   factory Permission.fromJson(String json) {
-    return Permission.fromMap(
-      Map<String, dynamic>.from(jsonDecode(json)),
-    );
+    return Permission.fromMap(Map<String, dynamic>.from(jsonDecode(json)));
   }
 
   /// Converts this Permission to JSON

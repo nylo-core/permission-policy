@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+
 import 'models/permission.dart';
 import 'models/role.dart';
 import 'models/permission_result.dart';
@@ -65,10 +66,7 @@ class PermissionPolicy {
     required List<Permission> permissions,
     required List<Role> roles,
   }) async {
-    await _service.configure(
-      permissions: permissions,
-      roles: roles,
-    );
+    await _service.configure(permissions: permissions, roles: roles);
   }
 
   /// Configure with a simple map structure
@@ -82,7 +80,8 @@ class PermissionPolicy {
   /// });
   /// ```
   Future<void> configureSimple(
-      Map<String, List<String>> rolePermissions) async {
+    Map<String, List<String>> rolePermissions,
+  ) async {
     final permissions = <Permission>[];
     final roles = <Role>[];
     final allPermissionIds = <String>{};
@@ -94,19 +93,23 @@ class PermissionPolicy {
 
     // Create Permission objects
     for (final permissionId in allPermissionIds) {
-      permissions.add(Permission(
-        id: permissionId,
-        name: permissionId.replaceAll('_', ' ').toUpperCase(),
-      ));
+      permissions.add(
+        Permission(
+          id: permissionId,
+          name: permissionId.replaceAll('_', ' ').toUpperCase(),
+        ),
+      );
     }
 
     // Create Role objects
     for (final entry in rolePermissions.entries) {
-      roles.add(Role(
-        id: entry.key,
-        name: entry.key.replaceAll('_', ' ').toUpperCase(),
-        permissions: entry.value,
-      ));
+      roles.add(
+        Role(
+          id: entry.key,
+          name: entry.key.replaceAll('_', ' ').toUpperCase(),
+          permissions: entry.value,
+        ),
+      );
     }
 
     await configure(permissions: permissions, roles: roles);
@@ -162,13 +165,15 @@ class PermissionPolicy {
 
   /// Get detailed permission check result for any permission
   Future<PermissionResult> checkAnyPermission(
-      List<String> permissionIds) async {
+    List<String> permissionIds,
+  ) async {
     return await _service.hasAnyPermission(permissionIds);
   }
 
   /// Get detailed permission check result for all permissions
   Future<PermissionResult> checkAllPermissions(
-      List<String> permissionIds) async {
+    List<String> permissionIds,
+  ) async {
     return await _service.hasAllPermissions(permissionIds);
   }
 

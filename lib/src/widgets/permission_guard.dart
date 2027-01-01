@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../models/permission_result.dart';
 import '../permission_policy.dart';
 import '../types/permission_check.dart';
@@ -49,8 +50,10 @@ class PermissionGuard extends StatefulWidget {
     this.loading,
     this.onPermissionChecked,
     this.showDebugInfo = false,
-  }) : assert(permissions != null || roles != null,
-            'Either permissions or roles must be provided');
+  }) : assert(
+         permissions != null || roles != null,
+         'Either permissions or roles must be provided',
+       );
 
   @override
   State<PermissionGuard> createState() => _PermissionGuardState();
@@ -146,7 +149,8 @@ class _PermissionGuardState extends State<PermissionGuard> {
     }
 
     return Tooltip(
-      message: 'Permission: ${result.granted ? "GRANTED" : "DENIED"}\n'
+      message:
+          'Permission: ${result.granted ? "GRANTED" : "DENIED"}\n'
           'Reason: ${result.reason ?? "N/A"}\n'
           'Roles: ${result.contributingRoles.join(", ")}\n'
           'Permissions: ${result.contributingPermissions.join(", ")}',
