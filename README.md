@@ -24,7 +24,7 @@ Add to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  permission_policy: ^3.2.1
+  permission_policy: ^3.2.2
 ```
 
 Or with the Dart CLI:
